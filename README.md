@@ -1,2 +1,108 @@
-# Ecoloop
-EcoLoop — MVP de uma plataforma inteligente de economia circular que conecta empresas, cooperativas e recicladores, promovendo o reaproveitamento de resíduos, a eficiência logística e a geração de valor ambiental e econômico.
+# ♻ EcoLoop — MVP Mobile
+
+**Transformando resíduos em novas oportunidades.**
+
+EcoLoop é um MVP de economia circular que propõe conectar empresas geradoras de resíduos a cooperativas, recicladores e parceiros industriais. O protótipo permite demonstrar cadastro, classificação, correspondência, logística e rastreabilidade, com indicadores ambientais e econômicos ilustrativos.
+
+## Design e demonstração
+
+- [Projeto editável no Figma](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i)
+- [Jornada mobile e QA](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=5-2)
+- [Tela de login atualizada](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=22-33)
+
+O Figma é o repositório de design; Git controla a evolução do código. A tela de login está no Figma, mas não foi implementada nesta versão web.
+
+## Funcionalidades
+
+| Recurso | Estado |
+|---|---|
+| Cadastro de resíduos e validação | Demonstrável |
+| Classificação e revisão manual | Simulação por regras |
+| Correspondência com parceiros | Dados fictícios |
+| Agendamento, falha e nova tentativa | Simulação local |
+| Histórico e comprovante | Simulação local |
+| Indicadores ambientais e financeiros | Fatores ilustrativos |
+| Login, recuperação e Google | Design no Figma; não implementado na web |
+
+## Executar localmente
+
+Requisitos: navegador moderno; Node.js para testes; Git para versionamento. Não há dependências npm.
+
+Abra `index.html` no navegador. Como alternativa, com Python instalado, execute na pasta do projeto:
+
+```bash
+python -m http.server 8000
+```
+
+Acesse `http://localhost:8000`. Para simular um celular, use o modo responsivo do navegador. Os registros são mantidos no armazenamento local do navegador.
+
+## Estrutura
+
+```text
+EcoLoop-Git/
+├── index.html            # Interface responsiva, CSS e interação
+├── model.js              # Regras de negócio
+├── assets/               # Logo e ilustrações
+├── ecoloop.feature       # Cenários Gherkin em português
+├── tests.js              # Testes automatizados com Node.js
+├── resultado-testes.txt  # Resultado da execução
+├── .github/workflows/ci.yml # CI de testes
+├── .gitignore
+└── README.md
+```
+
+## Qualidade e BDD
+
+```bash
+node tests.js
+```
+
+| ID | Cenário | Resultado esperado |
+|---|---|---|
+| BDD-01 | Quantidade zero ou inválida | Bloquear cadastro |
+| BDD-02 | Classificação inconclusiva | Oferecer revisão manual |
+| BDD-03 | Nenhum parceiro no raio | Permitir ampliar busca |
+| BDD-04 | Falha no agendamento | Permitir nova tentativa sem duplicação |
+| BDD-05 | Agendamento válido | Criar registro rastreável |
+| BDD-06 | Destinação pendente | Impedir emissão de comprovante |
+
+Os testes exercitam o modelo JavaScript; não constituem testes automatizados da interface, testes em dispositivos físicos ou execução dos arquivos Gherkin por Cucumber. A configuração CI executará os testes quando publicada em um repositório GitHub com Actions habilitado.
+
+## Identidade visual
+
+Tipografia Inter (com fallback Arial), símbolo de infinito e folha, cartões arredondados e paleta: `#0B6623`, `#148C3A`, `#22B14C`, `#A6E57A`, `#E8F9E9`.
+
+## Pitch (3 minutos)
+
+1. Apresente o problema do descarte de materiais com valor econômico.
+2. Cadastre 500 kg de PEAD e demonstre a classificação simulada.
+3. Escolha um parceiro e solicite a coleta.
+4. Mostre um cenário de erro e sua recuperação.
+5. Simule a conclusão, apresente indicadores e comprovante.
+6. Proponha um piloto com empresas e cooperativas.
+
+## Próximas etapas
+
+- Implementar autenticação segura, recuperação de senha e controle de acesso.
+- Construir API e banco de dados, integrar classificação de materiais e logística reais.
+- Validar fatores de emissões, custos e regras de destinação.
+- Adicionar testes de interface, acessibilidade e dispositivos móveis.
+- Validar o piloto com parceiros reais e revisar requisitos de privacidade (LGPD).
+
+## Versionamento e publicação
+
+Repositório: [christianobrennerad/Ecoloop](https://github.com/christianobrennerad/Ecoloop). Branch principal: `main`.
+
+```bash
+git clone https://github.com/christianobrennerad/Ecoloop.git
+cd Ecoloop
+node tests.js
+```
+
+O repositório remoto preserva o commit de criação do GitHub. O pacote local mantém o histórico Git original. Não inclua senhas, tokens ou arquivos `.env`. A licença de distribuição ainda não foi definida.
+
+**Nota de publicação:** as ilustrações PNG originais da pasta `assets/` ainda precisam ser copiadas do pacote completo do MVP para o repositório remoto. O código e os testes de negócio podem ser consultados enquanto a transferência das imagens é concluída.
+
+## Limitações
+
+Este projeto é uma aplicação web responsiva para demonstração, não um aplicativo nativo. Não há servidor, autenticação real, IA treinada, integração de mapas ou pagamentos. Os parceiros, preços e fatores de CO₂ são fictícios/ilustrativos. O comprovante não possui validade ambiental ou jurídica. Não utilizar dados reais ou credenciais pessoais no protótipo.

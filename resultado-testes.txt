@@ -1,0 +1,7 @@
+PASS BDD-01 quantidade inválida
+PASS BDD-02 baixa confiança
+PASS BDD-03 sem parceiro
+PASS BDD-04 falha e retry idempotente
+PASS BDD-05 agendamento
+PASS BDD-06 comprovante
+6/6 testes passaram
