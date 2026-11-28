@@ -6,8 +6,10 @@ EcoLoop é um MVP de economia circular que propõe conectar empresas geradoras d
 
 ## Design e demonstração
 
-- [Projeto editável no Figma](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i)
-- [Jornada mobile e QA](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=5-2)
+- [MVP consolidado no Figma — projeto oficial](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=2-2)
+- [QA e cenários BDD](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=5-145)
+
+O projeto visual foi consolidado em uma única prancha, sem duplicação da jornada mobile: 7 telas mobile, dashboard desktop, design system, 6 estados BDD e roteiro de pitch. A navegação interativa entre frames e a autenticação real ainda não foram implementadas.
 - [Tela de login atualizada](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=22-33)
 
 O Figma é o repositório de design; Git controla a evolução do código. A tela de login está no Figma, mas não foi implementada nesta versão web.
@@ -67,6 +69,13 @@ node tests.js
 | BDD-06 | Destinação pendente | Impedir emissão de comprovante |
 
 Os testes exercitam o modelo JavaScript; não constituem testes automatizados da interface, testes em dispositivos físicos ou execução dos arquivos Gherkin por Cucumber. A configuração CI executará os testes quando publicada em um repositório GitHub com Actions habilitado.
+
+## Histórico de atualização do design
+
+- Consolidação do MVP no arquivo original do Figma.
+- Preservação da tela de login e senha, dashboard e cenários QA.
+- Remoção da segunda prancha redundante e atualização dos links oficiais.
+- Alteração documental: o código executável permanece na versão anterior.
 
 ## Identidade visual
 
