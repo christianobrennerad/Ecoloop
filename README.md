@@ -121,3 +121,31 @@ O repositório remoto preserva o commit de criação do GitHub. O pacote local m
 ## Limitações
 
 Este projeto é uma aplicação web responsiva para demonstração, não um aplicativo nativo. Não há servidor, autenticação real, IA treinada, integração de mapas ou pagamentos. Os parceiros, preços e fatores de CO₂ são fictícios/ilustrativos. O comprovante não possui validade ambiental ou jurídica. Não utilizar dados reais ou credenciais pessoais no protótipo.
+
+
+## Adequação ao Projeto A3 — UNP
+
+UC: Exploração Digital e Fundamentos Tecnológicos. Professor: Erivelton Lima.
+
+O MVP é um protótipo navegável acadêmico. A autenticação, permissões, notificações, recuperação de senha, IA, parceiros e indicadores são demonstrativos, sem backend ou segurança de produção. Não inserir dados pessoais reais.
+
+### Jornadas para apresentação
+1. Empresa: entrar, cadastrar resíduo, confirmar classificação, escolher parceiro, solicitar coleta e acompanhar.
+2. Cooperativa: entrar, consultar solicitações, aceitar, agendar e confirmar recebimento.
+3. Administrador: entrar, validar/bloquear usuários, consultar políticas de acesso e monitorar operações.
+4. Empresa: retornar ao perfil empresarial e consultar o comprovante demonstrativo após recebimento.
+
+### Permissões
+| Ação | Empresa | Cooperativa | Administrador |
+|---|---|---|---|
+| Cadastrar resíduo e solicitar coleta | Sim | Não | Não |
+| Aceitar, agendar e confirmar recebimento | Não | Sim | Não |
+| Validar/bloquear usuários | Não | Não | Sim |
+| Monitoramento geral | Não | Não | Sim |
+| Editar próprio perfil | Sim | Sim | Sim |
+
+O estado das operações é compartilhado localmente para demonstrar a jornada entre perfis. A gestão de contas é ilustrativa e não representa controle real de autorização. O comprovante não possui validade legal ou ambiental. A IA atual simula classificação por regras, não interpreta fotografias. Em produção, seria necessário validar fatores ambientais, limitar acesso aos dados de cada organização e implementar autenticação, autorização e auditoria.
+
+A proposta mantém a economia circular como vínculo com a UC NEST: transformar resíduos em oportunidades de reaproveitamento e valor econômico. BDD e código são complementares, não exigências técnicas da A3.
+
+A revisão baseia-se nas seções 1–12 visíveis das orientações do professor; a seção 13 aparece parcialmente nas capturas. Os novos fluxos requerem validação manual em navegador e sincronização com o protótipo Figma.
