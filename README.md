@@ -4,6 +4,12 @@
 
 EcoLoop é um MVP de economia circular que propõe conectar empresas geradoras de resíduos a cooperativas, recicladores e parceiros industriais. O protótipo permite demonstrar cadastro, classificação, correspondência, logística e rastreabilidade, com indicadores ambientais e econômicos ilustrativos.
 
+## Acesse o MVP online
+
+**[Abrir EcoLoop — demonstração interativa](https://christianobrennerad.github.io/Ecoloop/?v=5)**
+
+Acesse diretamente pelo navegador, sem instalar programas.
+
 ## Design e demonstração
 
 - [MVP consolidado no Figma — projeto oficial](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=2-2)
