@@ -7,6 +7,7 @@ EcoLoop é um MVP de economia circular que propõe conectar empresas geradoras d
 ## Acesse o EcoLoop online
 
 - **[Site institucional](https://christianobrennerad.github.io/Ecoloop/)** — proposta, funcionalidades, perfis e simulador de impacto.
+- **[Plataforma web de serviços](https://christianobrennerad.github.io/Ecoloop/web/)** — jornada funcional em layout desktop com navegação lateral e perfis demonstrativos.
 - **[Aplicativo — MVP interativo](https://christianobrennerad.github.io/Ecoloop/app/)** — login demonstrativo, fluxos de empresa, cooperativa e administrador, acessibilidade.
 
 Acesse diretamente pelo navegador, sem instalar programas.
@@ -39,13 +40,13 @@ O Figma é o repositório de design; Git controla a evolução do código. A ver
 
 Requisitos: navegador moderno; Node.js para testes; Git para versionamento. Não há dependências npm.
 
-Abra `index.html` para o site institucional ou `app/index.html` para o MVP. Como alternativa, com Python instalado, execute na pasta do projeto:
+Abra `index.html` para a home, `web/index.html` para a plataforma desktop ou `app/index.html` para o MVP mobile. Como alternativa, com Python instalado, execute na pasta do projeto:
 
 ```bash
 python -m http.server 8000
 ```
 
-Acesse `http://localhost:8000` para o site e `http://localhost:8000/app/` para o MVP. Para simular um celular, use o modo responsivo do navegador. Os registros são mantidos no armazenamento local do navegador.
+Acesse `http://localhost:8000` para o site, `http://localhost:8000/web/` para a plataforma desktop e `http://localhost:8000/app/` para o MVP mobile. Para simular um celular, use o modo responsivo do navegador. Os registros são mantidos no armazenamento local do navegador.
 
 ## Estrutura
 
@@ -54,6 +55,8 @@ EcoLoop-Git/
 ├── index.html            # Site institucional responsivo
 ├── app/
 │   └── index.html        # MVP interativo e acessibilidade
+├── web/
+│   └── index.html        # Plataforma de serviços para desktop
 ├── model.js              # Regras de negócio
 ├── assets/               # Logo e ilustrações
 ├── ecoloop.feature       # Cenários Gherkin em português
@@ -155,3 +158,7 @@ O estado das operações é compartilhado localmente para demonstrar a jornada e
 A proposta mantém a economia circular como vínculo com a UC NEST: transformar resíduos em oportunidades de reaproveitamento e valor econômico. BDD e código são complementares, não exigências técnicas da A3.
 
 A revisão baseia-se nas seções 1–12 visíveis das orientações do professor; a seção 13 aparece parcialmente nas capturas. Os novos fluxos requerem validação manual em navegador e sincronização com o protótipo Figma.
+
+## Home interativa e plataforma web
+
+A home possui um ecossistema circular animado com etapas selecionáveis, botão de pausa e respeito à preferência de movimento reduzido, catálogo de serviços e simulador ilustrativo. A plataforma `web/` mantém os fluxos do MVP em layout desktop, com menu lateral, e permite abrir a tela de login com perfil preselecionado (`?perfil=empresa`, `?perfil=coop`, `?perfil=admin`). Os registros e preferências do MVP são compartilhados por armazenamento local quando as duas interfaces são abertas na mesma origem e navegador. Não há sincronização entre dispositivos ou autenticação real.
