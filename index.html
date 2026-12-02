@@ -106,7 +106,51 @@ html[data-a11y-contrast] :is(.dash-badge,.dash-track){background:#fff;color:#102
 html[data-a11y-contrast] :is(.dash-bar-label,.dash-timeline li,.dash-kpi small){color:#102b20}
 html[data-a11y-contrast] .dash-fill{background:#064322}
 html[data-a11y-contrast] .dashboard-hero .eyebrow{color:#fff}
-</style></head><body><a class="skip-link" href="#app">Ir para o conteúdo principal</a><main id="app" tabindex="-1"><div class="center"><h1>EcoLoop</h1><p>Carregando a demonstração…</p><noscript>Ative o JavaScript para usar o EcoLoop.</noscript></div></main><dialog id="a11y-dialog" aria-labelledby="a11y-title" aria-describedby="a11y-description"><h2 id="a11y-title">Acessibilidade</h2><p id="a11y-description">Personalize a EcoLoop. Suas preferências ficam salvas neste navegador.</p><fieldset><legend>Tamanho do texto</legend><label class="a11y-option"><input type="radio" name="eco-size" value="normal" checked> Padrão (100%)</label><label class="a11y-option"><input type="radio" name="eco-size" value="large"> Grande (120%)</label><label class="a11y-option"><input type="radio" name="eco-size" value="xlarge"> Extra grande (140%)</label></fieldset><label class="a11y-option"><input type="checkbox" id="eco-contrast"> Alto contraste</label><label class="a11y-option"><input type="checkbox" id="eco-motion"> Reduzir movimentos</label><p class="note">Use Tab para navegar, Enter ou Espaço para ativar controles e Esc para fechar este menu. Compatível com a leitura de elementos HTML por tecnologias assistivas.</p><p id="a11y-status" class="a11y-status" role="status" aria-live="polite"></p><div class="a11y-actions"><button type="button" class="btn secondary" id="eco-reset-a11y">Restaurar padrão</button><button type="button" class="btn" id="eco-close-a11y">Concluir</button></div></dialog><script>(function(g){const partners=[{name:'EcoRecicla',type:'Recicladora',km:12,score:98,materials:['PEAD','PET','Papel/Papelão']},{name:'CooperaSP',type:'Cooperativa',km:18,score:92,materials:['PEAD','PET','Papel/Papelão','Vidro','Metal']},{name:'PlastiCircular',type:'Indústria',km:26,score:89,materials:['PEAD','PET']}];const rates={PEAD:[1.2,1.5],PET:[1.5,1.8],'Papel/Papelão':[.4,.8],Vidro:[.15,.25],Metal:[2.5,2],Orgânico:[.05,.3]};const model={partners,rates,validate(d){return Number.isFinite(+d.qty)&&+d.qty>0&&!!d.city.trim()&&!!rates[d.material]},classify(d,low=false){return {manual:low,material:low?null:d.material,destination:d.material==='Orgânico'?'Compostagem':'Reciclagem mecânica'}},match(material,range=30){return partners.filter(p=>p.km<=range&&p.materials.includes(material))},book(records,d,p,fail=false,key=''){if(!this.validate(d)||!p||!p.materials.includes(d.material))return {error:'Dados ou parceiro inválidos'};if(fail)return {error:'Falha de conexão. Tente novamente.'};const existing=records.find(r=>r.key===key);if(existing)return {record:existing};const record={...d,qty:+d.qty,key,partner:p.name,status:'Solicitada',id:'ECO-'+String(records.length+1).padStart(4,'0'),value:+d.qty*rates[d.material][0],co2:+d.qty*rates[d.material][1]};records.push(record);return {record}},certificate(r){return r.status==='Concluída'?{id:r.id,material:r.material,qty:r.qty}:null}};if(typeof module!=='undefined')module.exports=model;else g.Eco=model})(globalThis);
+
+/* High contrast: deliberately distinct black / white / yellow palette.
+   Last in cascade so role dashboards and original theme cannot override it. */
+html[data-a11y-contrast]{color-scheme:dark;background:#000;color:#fff}
+html[data-a11y-contrast] body,html[data-a11y-contrast] #app,
+html[data-a11y-contrast] #a11y-dialog{
+ background:#000!important;color:#fff!important;box-shadow:none
+}
+html[data-a11y-contrast] :is(.card,.quick,.demo,.nav,.tabs,.tag,.a11y-open,fieldset,.dash-badge,.dash-notice,.ring){
+ background:#000!important;color:#fff!important;border:1px solid #fff!important;box-shadow:none!important
+}
+html[data-a11y-contrast] :is(.hero,.dashboard-hero){
+ background:#000!important;color:#fff!important;border:2px solid #ffdf00!important
+}
+html[data-a11y-contrast] :is(h1,h2,h3,p,small,label,legend,strong,.status,.step,.step b,.note,.stat small,.dash-kpi small,.dash-timeline li,.dash-bar-label,.dashboard-hero .eyebrow,.hero p,.hero small,.hero strong,.hero b){
+ color:#fff!important
+}
+html[data-a11y-contrast] :is(.brand b,.ico,.quick span,.hero .ico,.back,.link,a,.dash-timeline .current,.dash-timeline li::before,.ring){
+ color:#ffdf00!important
+}
+html[data-a11y-contrast] :is(.btn,.btn.secondary,.tabs .sel,.nav .active,.a11y-open){
+ background:#ffdf00!important;color:#000!important;border:2px solid #ffdf00!important;box-shadow:none!important
+}
+html[data-a11y-contrast] :is(.btn,.tabs .sel,.nav .active,.a11y-open) :is(span,b,strong,small,.ico,svg){color:#000!important}
+html[data-a11y-contrast] :is(.nav button:not(.active),.tabs button:not(.sel),.quick){background:#000!important;color:#fff!important}
+html[data-a11y-contrast] :is(input,select,textarea){
+ background:#000!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important;accent-color:#ffdf00
+}
+html[data-a11y-contrast] input::placeholder{color:#ddd!important;opacity:1}
+html[data-a11y-contrast] input:is([type=checkbox],[type=radio]){accent-color:#ffdf00;color-scheme:dark}
+html[data-a11y-contrast] input::file-selector-button{background:#ffdf00;color:#000;border:1px solid #ffdf00;border-radius:4px;padding:5px}
+html[data-a11y-contrast] .error{background:#000!important;color:#ffb4a9!important;border:2px solid #ffb4a9!important}
+html[data-a11y-contrast] .selected{outline:3px solid #ffdf00!important;outline-offset:2px}
+html[data-a11y-contrast] .dash-track{background:#333!important;border-color:#fff!important}
+html[data-a11y-contrast] .dash-fill{background:#ffdf00!important}
+html[data-a11y-contrast] .avatar{background:#ffdf00!important;color:#000!important}
+html[data-a11y-contrast] .skip-link{background:#ffdf00!important;color:#000!important}
+html[data-a11y-contrast] :is(button,a,input,select,textarea,summary):focus-visible{
+ outline:3px solid #ffdf00!important;outline-offset:3px;box-shadow:0 0 0 2px #000!important
+}
+html[data-a11y-contrast] #a11y-dialog{border:2px solid #ffdf00}
+html[data-a11y-contrast] #a11y-dialog::backdrop{background:#0009}
+html[data-a11y-contrast] :is(.logo,.art,.illustration){mix-blend-mode:normal;background:#fff;border-radius:12px}
+.a11y-option .a11y-option-detail{display:block;font-size:12px;font-weight:400}
+</style></head><body><a class="skip-link" href="#app">Ir para o conteúdo principal</a><main id="app" tabindex="-1"><div class="center"><h1>EcoLoop</h1><p>Carregando a demonstração…</p><noscript>Ative o JavaScript para usar o EcoLoop.</noscript></div></main><dialog id="a11y-dialog" aria-labelledby="a11y-title" aria-describedby="a11y-description"><h2 id="a11y-title">Acessibilidade</h2><p id="a11y-description">Personalize a EcoLoop. Suas preferências ficam salvas neste navegador.</p><fieldset><legend>Tamanho do texto</legend><label class="a11y-option"><input type="radio" name="eco-size" value="normal" checked> Padrão (100%)</label><label class="a11y-option"><input type="radio" name="eco-size" value="large"> Grande (120%)</label><label class="a11y-option"><input type="radio" name="eco-size" value="xlarge"> Extra grande (140%)</label></fieldset><label class="a11y-option"><input type="checkbox" id="eco-contrast"> <span>Alto contraste <span class="a11y-option-detail">Fundo preto, texto branco e botões amarelos</span></span></label><label class="a11y-option"><input type="checkbox" id="eco-motion"> Reduzir movimentos</label><p class="note">Use Tab para navegar, Enter ou Espaço para ativar controles e Esc para fechar este menu. Compatível com a leitura de elementos HTML por tecnologias assistivas.</p><p id="a11y-status" class="a11y-status" role="status" aria-live="polite"></p><div class="a11y-actions"><button type="button" class="btn secondary" id="eco-reset-a11y">Restaurar padrão</button><button type="button" class="btn" id="eco-close-a11y">Concluir</button></div></dialog><script>(function(g){const partners=[{name:'EcoRecicla',type:'Recicladora',km:12,score:98,materials:['PEAD','PET','Papel/Papelão']},{name:'CooperaSP',type:'Cooperativa',km:18,score:92,materials:['PEAD','PET','Papel/Papelão','Vidro','Metal']},{name:'PlastiCircular',type:'Indústria',km:26,score:89,materials:['PEAD','PET']}];const rates={PEAD:[1.2,1.5],PET:[1.5,1.8],'Papel/Papelão':[.4,.8],Vidro:[.15,.25],Metal:[2.5,2],Orgânico:[.05,.3]};const model={partners,rates,validate(d){return Number.isFinite(+d.qty)&&+d.qty>0&&!!d.city.trim()&&!!rates[d.material]},classify(d,low=false){return {manual:low,material:low?null:d.material,destination:d.material==='Orgânico'?'Compostagem':'Reciclagem mecânica'}},match(material,range=30){return partners.filter(p=>p.km<=range&&p.materials.includes(material))},book(records,d,p,fail=false,key=''){if(!this.validate(d)||!p||!p.materials.includes(d.material))return {error:'Dados ou parceiro inválidos'};if(fail)return {error:'Falha de conexão. Tente novamente.'};const existing=records.find(r=>r.key===key);if(existing)return {record:existing};const record={...d,qty:+d.qty,key,partner:p.name,status:'Solicitada',id:'ECO-'+String(records.length+1).padStart(4,'0'),value:+d.qty*rates[d.material][0],co2:+d.qty*rates[d.material][1]};records.push(record);return {record}},certificate(r){return r.status==='Concluída'?{id:r.id,material:r.material,qty:r.qty}:null}};if(typeof module!=='undefined')module.exports=model;else g.Eco=model})(globalThis);
 
 </script><script>
 (function(){
@@ -126,7 +170,7 @@ function applyA11y(announce=false){
  document.querySelector('#eco-contrast').checked=a11yPrefs.contrast;
  document.querySelector('#eco-motion').checked=a11yPrefs.motion;
  try{localStorage.setItem('ecoloop-a11y-v1',JSON.stringify(a11yPrefs))}catch{}
- if(announce)document.querySelector('#a11y-status').textContent='Preferências aplicadas.';
+ if(announce)document.querySelector('#a11y-status').textContent=a11yPrefs.contrast?'Alto contraste ativado.':'Alto contraste desativado. Preferências aplicadas.';
 }
 function openA11y(button){a11yTrigger=button;document.querySelector('#a11y-status').textContent='';a11yDialog.showModal();a11yDialog.querySelector('[name="eco-size"]:checked').focus()}
 a11yDialog.addEventListener('change',e=>{const el=e.target;if(el.name==='eco-size')a11yPrefs.size=el.value;else if(el.id==='eco-contrast')a11yPrefs.contrast=el.checked;else if(el.id==='eco-motion')a11yPrefs.motion=el.checked;else return;applyA11y(true)});
