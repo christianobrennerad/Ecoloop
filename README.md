@@ -1,12 +1,13 @@
-# ♻ EcoLoop — MVP Mobile
+# ♻ EcoLoop — Site institucional e MVP
 
 **Transformando resíduos em novas oportunidades.**
 
 EcoLoop é um MVP de economia circular que propõe conectar empresas geradoras de resíduos a cooperativas, recicladores e parceiros industriais. O protótipo permite demonstrar cadastro, classificação, correspondência, logística e rastreabilidade, com indicadores ambientais e econômicos ilustrativos.
 
-## Acesse o MVP online
+## Acesse o EcoLoop online
 
-**[Abrir EcoLoop — demonstração interativa](https://christianobrennerad.github.io/Ecoloop/?v=5)**
+- **[Site institucional](https://christianobrennerad.github.io/Ecoloop/)** — proposta, funcionalidades, perfis e simulador de impacto.
+- **[Aplicativo — MVP interativo](https://christianobrennerad.github.io/Ecoloop/app/)** — login demonstrativo, fluxos de empresa, cooperativa e administrador, acessibilidade.
 
 Acesse diretamente pelo navegador, sem instalar programas.
 
@@ -18,7 +19,7 @@ Acesse diretamente pelo navegador, sem instalar programas.
 O projeto visual foi consolidado em uma única prancha, sem duplicação da jornada mobile: 7 telas mobile, dashboard desktop, design system, 6 estados BDD e roteiro de pitch. A navegação interativa entre frames e a autenticação real ainda não foram implementadas.
 - [Tela de login atualizada](https://www.figma.com/design/f1Z3U3XRML8jVenvoxHM9i?node-id=22-33)
 
-O Figma é o repositório de design; Git controla a evolução do código. A tela de login está no Figma, mas não foi implementada nesta versão web.
+O Figma é o repositório de design; Git controla a evolução do código. A versão web inclui login e recuperação demonstrativos, sem autenticação real.
 
 ## Funcionalidades
 
@@ -30,25 +31,29 @@ O Figma é o repositório de design; Git controla a evolução do código. A tel
 | Agendamento, falha e nova tentativa | Simulação local |
 | Histórico e comprovante | Simulação local |
 | Indicadores ambientais e financeiros | Fatores ilustrativos |
-| Login, recuperação e Google | Design no Figma; não implementado na web |
+| Login e recuperação de senha | Simulação local, sem Google ou autenticação real |
+| Acessibilidade | Ajuste de texto, alto contraste, redução de movimentos e navegação assistiva |
+| Site institucional | Página responsiva com simulador ilustrativo |
 
 ## Executar localmente
 
 Requisitos: navegador moderno; Node.js para testes; Git para versionamento. Não há dependências npm.
 
-Abra `index.html` no navegador. Como alternativa, com Python instalado, execute na pasta do projeto:
+Abra `index.html` para o site institucional ou `app/index.html` para o MVP. Como alternativa, com Python instalado, execute na pasta do projeto:
 
 ```bash
 python -m http.server 8000
 ```
 
-Acesse `http://localhost:8000`. Para simular um celular, use o modo responsivo do navegador. Os registros são mantidos no armazenamento local do navegador.
+Acesse `http://localhost:8000` para o site e `http://localhost:8000/app/` para o MVP. Para simular um celular, use o modo responsivo do navegador. Os registros são mantidos no armazenamento local do navegador.
 
 ## Estrutura
 
 ```text
 EcoLoop-Git/
-├── index.html            # Interface responsiva, CSS e interação
+├── index.html            # Site institucional responsivo
+├── app/
+│   └── index.html        # MVP interativo e acessibilidade
 ├── model.js              # Regras de negócio
 ├── assets/               # Logo e ilustrações
 ├── ecoloop.feature       # Cenários Gherkin em português
@@ -81,7 +86,8 @@ Os testes exercitam o modelo JavaScript; não constituem testes automatizados da
 - Consolidação do MVP no arquivo original do Figma.
 - Preservação da tela de login e senha, dashboard e cenários QA.
 - Remoção da segunda prancha redundante e atualização dos links oficiais.
-- Alteração documental: o código executável permanece na versão anterior.
+- Evolução do MVP web: perfis dinâmicos e acessibilidade.
+- Separação do site institucional na raiz e do aplicativo em `app/`; imagens compartilhadas em `assets/`.
 
 ## Identidade visual
 
@@ -116,7 +122,7 @@ node tests.js
 
 O repositório remoto preserva o commit de criação do GitHub. O pacote local mantém o histórico Git original. Não inclua senhas, tokens ou arquivos `.env`. A licença de distribuição ainda não foi definida.
 
-**Nota de publicação:** as ilustrações PNG originais da pasta `assets/` ainda precisam ser copiadas do pacote completo do MVP para o repositório remoto. O código e os testes de negócio podem ser consultados enquanto a transferência das imagens é concluída.
+**Nota de publicação:** o site e o aplicativo compartilham os arquivos de imagem em `assets/`; os testes de negócio permanecem na raiz para preservar o fluxo de CI.
 
 ## Limitações
 
