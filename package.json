@@ -5,7 +5,7 @@
   "scripts": {
     "test": "npm run test:unit && npm run test:bdd",
     "test:unit": "node tests.js",
-    "test:bdd": "cucumber-js ecoloop.feature --require features/steps.cjs --format progress --format html:reports/bdd.html --format json:reports/bdd.json"
+    "test:bdd": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && cucumber-js ecoloop.feature --require features/steps.cjs --format progress --format html:reports/bdd.html --format json:reports/bdd.json"
   },
   "devDependencies": {
     "@cucumber/cucumber": "11.3.0",
