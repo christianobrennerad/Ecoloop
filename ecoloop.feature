@@ -18,7 +18,7 @@ Funcionalidade: Jornada circular EcoLoop
     Então nenhum registro será criado e será possível tentar novamente sem duplicação
   Cenário: BDD-05 Agendamento bem-sucedido
     Dado que o usuário selecionou um parceiro compatível
-    Quando confirmar a coleta
+    Quando solicitar a coleta e a cooperativa aceitar e agendar
     Então o sistema gera um registro rastreável com status Agendada
   Cenário: BDD-06 Comprovante pendente
     Dado que a destinação ainda não foi concluída

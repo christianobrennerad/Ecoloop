@@ -38,7 +38,7 @@ O Figma é o repositório de design; Git controla a evolução do código. A ver
 
 ## Executar localmente
 
-Requisitos: navegador moderno; Node.js para testes; Git para versionamento. Não há dependências npm.
+Requisitos: navegador moderno; Node.js para testes; Git para versionamento. A aplicação não precisa de dependências npm; a automação BDD usa Cucumber e Playwright.
 
 Abra `index.html` para a home, `web/index.html` para a plataforma desktop ou `app/index.html` para o MVP mobile. Como alternativa, com Python instalado, execute na pasta do projeto:
 
@@ -60,7 +60,9 @@ EcoLoop-Git/
 ├── model.js              # Regras de negócio
 ├── assets/               # Logo e ilustrações
 ├── ecoloop.feature       # Cenários Gherkin em português
-├── tests.js              # Testes automatizados com Node.js
+├── features/steps.cjs    # Step definitions Cucumber + Playwright
+├── package.json          # Dependências e comandos de QA
+├── tests.js              # Testes de negócio legados com Node.js
 ├── resultado-testes.txt  # Resultado da execução
 ├── .github/workflows/ci.yml # CI de testes
 ├── .gitignore
@@ -70,8 +72,14 @@ EcoLoop-Git/
 ## Qualidade e BDD
 
 ```bash
-node tests.js
+npm install
+npx playwright install chromium
+npm test
+# Plataforma desktop (Linux/macOS):
+ECOLOOP_TARGET=web npm run test:bdd
 ```
+
+No PowerShell: `$env:ECOLOOP_TARGET='web'; npm run test:bdd`. O padrão é app. Cada cenário inicia em um contexto de navegador isolado.
 
 | ID | Cenário | Resultado esperado |
 |---|---|---|
@@ -82,7 +90,7 @@ node tests.js
 | BDD-05 | Agendamento válido | Criar registro rastreável |
 | BDD-06 | Destinação pendente | Impedir emissão de comprovante |
 
-Os testes exercitam o modelo JavaScript; não constituem testes automatizados da interface, testes em dispositivos físicos ou execução dos arquivos Gherkin por Cucumber. A configuração CI executará os testes quando publicada em um repositório GitHub com Actions habilitado.
+O Cucumber interpreta diretamente `ecoloop.feature` e executa as definições em `features/steps.cjs`, que comandam o Chromium via Playwright. A CI executa os seis cenários em app e web, além dos testes de negócio legados (`node tests.js`). O arquivo Gherkin é a especificação executável. O cenário BDD-05 reflete a jornada atual: Solicitação → Aceite → Agendamento pela cooperativa. Relatórios HTML/JSON e capturas de falhas ficam em `reports/` e são disponibilizados como artefatos no Actions, inclusive quando falham. Os testes usam dados fictícios, armazenamento local e navegador emulado; não validam serviços reais ou dispositivos físicos. O modelo legado tem regras históricas e não substitui o BDD da interface.
 
 ## Histórico de atualização do design
 
@@ -120,7 +128,9 @@ Repositório: [christianobrennerad/Ecoloop](https://github.com/christianobrenner
 ```bash
 git clone https://github.com/christianobrennerad/Ecoloop.git
 cd Ecoloop
-node tests.js
+npm install
+npx playwright install chromium
+npm test
 ```
 
 O repositório remoto preserva o commit de criação do GitHub. O pacote local mantém o histórico Git original. Não inclua senhas, tokens ou arquivos `.env`. A licença de distribuição ainda não foi definida.

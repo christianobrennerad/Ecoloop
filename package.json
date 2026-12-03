@@ -1,0 +1,14 @@
+{
+  "name": "ecoloop-qa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:unit && npm run test:bdd",
+    "test:unit": "node tests.js",
+    "test:bdd": "cucumber-js ecoloop.feature --require features/steps.cjs --format progress --format html:reports/bdd.html --format json:reports/bdd.json"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0",
+    "@playwright/test": "1.51.1"
+  }
+}

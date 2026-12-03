@@ -1,5 +1,5 @@
 name: EcoLoop QA
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   business-tests:
     runs-on: ubuntu-latest
@@ -9,3 +9,25 @@ jobs:
         with:
           node-version: '22'
       - run: node tests.js
+  bdd:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [app, web]
+    env:
+      ECOLOOP_TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:bdd
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdd-${{ matrix.target }}
+          path: reports/
+          if-no-files-found: warn
